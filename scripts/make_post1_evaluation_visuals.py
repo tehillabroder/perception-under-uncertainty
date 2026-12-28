@@ -58,31 +58,53 @@ def render_slide(data, output, recall, fp_per_image):
     n_objects = sum(len(boxes) for boxes in data["annotations"].values())
     fig = plt.figure(figsize=(16, 9), dpi=160, facecolor=CREAM)
     fig.text(
-        0.05, 0.95, "PERCEPTION UNDER UNCERTAINTY",
-        fontfamily=MONO, fontsize=10, color=BROWN,
+        0.05,
+        0.95,
+        "PERCEPTION UNDER UNCERTAINTY",
+        fontfamily=MONO,
+        fontsize=10,
+        color=BROWN,
     )
     for left, title, description in (
         (
-            0.20, "Which method found\nmore drones?",
+            0.20,
+            "Which method found\nmore drones?",
             "Share of labelled drones\ncorrectly detected",
         ),
         (
-            0.61, "Which method produced\nmore extra boxes?",
+            0.61,
+            "Which method produced\nmore extra boxes?",
             "Extra detections, including inaccurate\nand duplicate boxes (per image)",
         ),
     ):
         fig.text(
-            left, 0.89, title, fontfamily=SERIF, fontsize=27, color=INK,
-            va="top", linespacing=1.05,
+            left,
+            0.89,
+            title,
+            fontfamily=SERIF,
+            fontsize=27,
+            color=INK,
+            va="top",
+            linespacing=1.05,
         )
         fig.text(
-            left, 0.77, description, fontfamily=SANS, fontsize=12,
-            color=CHARCOAL, va="top", linespacing=1.3,
+            left,
+            0.77,
+            description,
+            fontfamily=SANS,
+            fontsize=12,
+            color=CHARCOAL,
+            va="top",
+            linespacing=1.3,
         )
 
     ax_recall = fig.add_axes((0.20, 0.22, 0.32, 0.48))
     bar_panel(
-        ax_recall, LABELS, recall, 100, [0, 25, 50, 75, 100],
+        ax_recall,
+        LABELS,
+        recall,
+        100,
+        [0, 25, 50, 75, 100],
         lambda value: f"{value:.1f}%",
     )
     ax_recall.set_xticklabels(["0%", "25%", "50%", "75%", "100%"], fontfamily=MONO)
@@ -92,7 +114,11 @@ def render_slide(data, output, recall, fp_per_image):
     fp_ticks = [index * 0.5 for index in range(round(fp_maximum * 2) + 1)]
     ax_fp = fig.add_axes((0.61, 0.22, 0.33, 0.48))
     bar_panel(
-        ax_fp, LABELS, fp_per_image, fp_maximum, fp_ticks,
+        ax_fp,
+        LABELS,
+        fp_per_image,
+        fp_maximum,
+        fp_ticks,
         lambda value: f"{value:.2f}",
     )
     ax_fp.set_xticklabels([f"{value:g}" for value in fp_ticks], fontfamily=MONO)
@@ -106,16 +132,23 @@ def render_slide(data, output, recall, fp_per_image):
     fig.text(0.05, 0.105, takeaway, fontfamily=SERIF, fontsize=23, color=BROWN)
     fig.add_artist(
         Line2D(
-            [0.05, 0.95], [0.075, 0.075], transform=fig.transFigure,
-            color=TAUPE, alpha=0.6, linewidth=0.8,
+            [0.05, 0.95],
+            [0.075, 0.075],
+            transform=fig.transFigure,
+            color=TAUPE,
+            alpha=0.6,
+            linewidth=0.8,
         )
     )
     fig.text(
-        0.05, 0.04,
+        0.05,
+        0.04,
         f"DUT Anti-UAV  |  {n_images} images  |  {n_objects} labelled drones  |  "
         f"Same pretrained model  |  Confidence >= {data['confidence_threshold']:.2f}  |  "
         f"Matching IoU >= {IOU_THRESHOLD:.2f}",
-        fontfamily=MONO, fontsize=9, color=CHARCOAL,
+        fontfamily=MONO,
+        fontsize=9,
+        color=CHARCOAL,
     )
     path = output / "post1_evaluation_comparison.png"
     fig.savefig(path, facecolor=CREAM)

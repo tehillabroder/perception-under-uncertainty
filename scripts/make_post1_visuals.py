@@ -46,7 +46,7 @@ def bar_panel(ax, labels, values, maximum, ticks, format_value):
         positions,
         values,
         height=0.46,
-        color=METHOD_COLOURS[:len(labels)],
+        color=METHOD_COLOURS[: len(labels)],
         zorder=2,
     )
 
