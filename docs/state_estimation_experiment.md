@@ -73,8 +73,8 @@ Of course, these findings are limited to a simplified physical system with synth
 
 ## What's next?
 
-Now that I've implemented and evaluated these algorithms myself, I'd like to understand how they fit into a wider navigation system.
+Now that I've implemented and evaluated these algorithms myself, we are goin to explore how they fit into the wider navigation system.
 
-I'm moving towards real inertial sensor recordings, coordinate frames, orientation representation and flight-controller architecture, starting with offline analysis of PX4 flight logs.
+I plan to incorporate real inertial sensor recordings, coordinate frames, orientation representation and flight-controller architecture, starting with offline analysis of PX4 flight logs.
 
-Rather than continuing to study Kalman filters in isolation, I want to understand how the different components of a navigation system work together and what they can reliably infer from their sensors.
+Rather than continuing to evaluate Kalman filters in isolation, I will demonstrate how the different components of a navigation system work together and what they can reliably infer from their sensors.
