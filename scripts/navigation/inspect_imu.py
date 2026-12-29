@@ -1,7 +1,7 @@
 from pathlib import Path
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from pyulog import ULog
 
 LOG_PATH = Path("data/raw/navigation/sample.ulg")
@@ -39,11 +39,7 @@ for sensor in ("accelerometer_m_s2", "gyro_rad"):
         # for each sensor and each axis, extract the measurements within that period
         values = imu[f"{sensor}[{i}]"][stationary]
 
-        print(
-            f"{axis}: "
-            f"mean={np.mean(values):.6f}, "
-            f"std={np.std(values):.6f}"
-        )
+        print(f"{axis}: mean={np.mean(values):.6f}, std={np.std(values):.6f}")
 
 plt.tight_layout()
 plt.savefig("inspect_imu_results.png", dpi=300)
