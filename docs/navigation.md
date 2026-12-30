@@ -50,3 +50,36 @@ Here, I've taken real physical sensor measurements and started quantifying their
 Also, it is clear that a non-zero accelerometer reading does not necessarily mean that the vehicle is accelerating. It could be orientation, bias or real acceleration. This ambiguity is why my next step is exploring coordinate frames.
 
 The theme of this experiment is to distinguish what a sensor measures from what we can reliably infer from it.
+
+## Stage 2: Coordinate frames and orientation
+
+### The Plan
+
+Show how rotations and coordinate transformations work, and why the frame in which a sensor reports its measurements matters.
+
+### Implementation
+
+I implemented and tested:
+
+- Axis-angle representation of rotations.
+- Quaternion construction, multiplication and conjugation.
+- Vector rotation using unit quaternions.
+- Coordinate transformations using inverse rotations.
+
+### What I have covered
+
+I started with simple 2D rotations before moving into three dimensions, where the order of rotations matters. Then I looked into quaternions as an alternative to Euler angles and tested some fundamental properties of rotations, including preservation of vector magnitude.
+
+Very interesting distinction to note between rotating a vector and changing the coordinate frame in which that vector is described. The physical quantity itself doesn't necessarily change, but its numerical representation does.
+
+### Connection to the previous experiment
+
+Going back to the IMU measurements, this helps explain why accelerometer readings can change when the sensor changes orientation, even without translational acceleration.
+
+For now, I've explored these concepts using controlled mathematical examples with known expected results, rather than applying them directly to the recorded flight data.
+
+### Coordinate conventions
+
+There is a difference between NED (North, East, Down) and ENU (East, North, Up), two coordinate conventions commonly used in robotics. The two systems describe the exact same physical quantity using different numerical values.
+
+I implemented transformations between these conventions and wrote tests to check that changing coordinate frames preserves vector magnitude and that converting back recovers the original vector. This concludes my initial exploration of coordinate frames and orientation using controlled mathematical examples.
