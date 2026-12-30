@@ -1,7 +1,9 @@
 import numpy as np
 
 from perception_under_uncertainty.navigation.frames import (
+    enu_to_ned,
     express_in_rotated_frame,
+    ned_to_enu,
 )
 from perception_under_uncertainty.navigation.quaternions import (
     axis_angle_to_quaternion,
@@ -38,3 +40,35 @@ def test_frame_round_trip():
     # Changing perspective and changing back
     # should recover the original coordinates.
     np.testing.assert_allclose(recovered, v)
+
+def test_ned_to_enu():
+    np.testing.assert_allclose(
+        ned_to_enu([10, 5, -2]),
+        [5, 10, 2],
+    )
+
+
+def test_enu_to_ned():
+    np.testing.assert_allclose(
+        enu_to_ned([5, 10, 2]),
+        [10, 5, -2],
+    )
+
+
+def test_ned_enu_round_trip():
+    v = np.array([1.0, 2.0, 3.0])
+
+    # Changing conventions shouldn't lose information.
+    np.testing.assert_allclose(
+        enu_to_ned(ned_to_enu(v)),
+        v,
+    )
+
+
+def test_conversion_preserves_length():
+    v = np.array([1.0, 2.0, 3.0])
+
+    np.testing.assert_allclose(
+        np.linalg.norm(ned_to_enu(v)),
+        np.linalg.norm(v),
+    )
