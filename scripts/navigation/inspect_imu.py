@@ -42,5 +42,5 @@ for sensor in ("accelerometer_m_s2", "gyro_rad"):
         print(f"{axis}: mean={np.mean(values):.6f}, std={np.std(values):.6f}")
 
 plt.tight_layout()
-plt.savefig("inspect_imu_results.png", dpi=300)
+plt.savefig("docs/image.png", dpi=150, bbox_inches="tight")
 plt.close()

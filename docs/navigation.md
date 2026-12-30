@@ -83,3 +83,23 @@ For now, I've explored these concepts using controlled mathematical examples wit
 There is a difference between NED (North, East, Down) and ENU (East, North, Up), two coordinate conventions commonly used in robotics. The two systems describe the exact same physical quantity using different numerical values.
 
 I implemented transformations between these conventions and wrote tests to check that changing coordinate frames preserves vector magnitude and that converting back recovers the original vector. This concludes my initial exploration of coordinate frames and orientation using controlled mathematical examples.
+
+### Reproducing the experiment
+
+Download the ULog recording linked above and save it as `data/raw/navigation/sample.ulg`. 
+
+Recording SHA-256: 0954e2bce2f05d9fb30da4dc8dea651e78cc02e48b3b1497acabc115003d236b  data/raw/navigation/sample.ulg
+
+From the repository root:
+
+```bash
+uv sync --locked
+uv run python scripts/navigation/inspect_imu.py
+uv run python scripts/navigation/inspect_timing.py
+```
+
+The IMU plot is saved to `docs/image.png`.
+
+### Rotation conventions
+
+My implementation uses Hamilton quaternions, scalar-first component ordering `[w, x, y, z]`, right-handed rotations and radians. Quaternion conjugation represents the inverse rotation for unit quaternions. FRD describes vehicle-fixed axes, whilst NED and ENU describe world-relative axes. They are not interchangeable. This experiement has independent verification against SciPy, explicit tests for rotation composition order and validation of quaternion inputs.

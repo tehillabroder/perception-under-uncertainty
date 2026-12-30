@@ -5,7 +5,7 @@ from perception_under_uncertainty.navigation.frames import (
     ned_to_enu,
 )
 
-# 0 north, 5 east, and -2 down (which means 2 up)
+# 10 north, 5 east, and -2 down (which means 2 up)
 v = np.array([10.0, 5.0, -2.0])
 
 enu = ned_to_enu(v)

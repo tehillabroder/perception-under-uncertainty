@@ -30,6 +30,23 @@ def test_active_vs_passive_rotation():
     )
 
 
+def test_rotation_preserves_specific_force_magnitude():
+    q = axis_angle_to_quaternion([0, 1, 0], np.pi / 6)
+
+    level = np.array([0.0, 0.0, -9.81])
+    tilted = express_in_rotated_frame(level, q)
+
+    # Tilting a stationary sensor changes its readings,
+    # but not the ideal magnitude of the specific force.
+    np.testing.assert_allclose(
+        tilted,
+        [4.905, 0, -9.81 * np.cos(np.pi / 6)],
+        atol=1e-10,
+    )
+
+    np.testing.assert_allclose(np.linalg.norm(tilted), 9.81)
+
+
 def test_frame_round_trip():
     v = np.array([1.0, 2.0, 3.0])
     q = axis_angle_to_quaternion([1, 1, 0], 0.7)
@@ -40,6 +57,7 @@ def test_frame_round_trip():
     # Changing perspective and changing back
     # should recover the original coordinates.
     np.testing.assert_allclose(recovered, v)
+
 
 def test_ned_to_enu():
     np.testing.assert_allclose(

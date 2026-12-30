@@ -13,6 +13,7 @@ def express_in_rotated_frame(v, q):
     # from which I describe it, so I need the inverse rotation.
     return rotate_vector(v, quaternion_conjugate(q))
 
+
 def ned_to_enu(v):
     north, east, down = v
 
